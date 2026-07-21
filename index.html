@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  border-radius: 10px;
+}
+
+#bar {
+  height: 30px;
+  background: #222;
+  color: white;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  -webkit-app-region: drag;
+}
+
+.title {
+  margin-left: 10px;
+  margin-right: auto;
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+button {
+  height: 30px;
+  width: 45px;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+button:hover {
+  background: #444;
+}
+
+webview {
+  width: 100%;
+  height: calc(100% - 30px);
+  display: flex;
+}
+
+body.video-fullscreen #youtube {
+  height: 100%;
+}
+
+body.video-fullscreen #bar {
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="bar">
+
+  <div class="title">
+    ▶ YouTube Mini
+  </div>
+
+  <button onclick="minimize()">_</button>
+  <button onclick="maximize()">□</button>
+  <button onclick="window.close()">X</button>
+
+</div>
+
+<webview 
+  id="youtube"
+  src="https://www.youtube.com"
+  partition="persist:youtube">
+</webview>
+
+<script>
+
+const youtube = document.getElementById("youtube");
+
+youtube.addEventListener("enter-html-full-screen", () => {
+  document.getElementById("bar").style.display = "none";
+  document.body.classList.add("video-fullscreen");
+});
+
+youtube.addEventListener("leave-html-full-screen", () => {
+  document.getElementById("bar").style.display = "flex";
+  document.body.classList.remove("video-fullscreen");
+});
+
+
+function minimize() {
+  window.electronAPI.minimize();
+}
+
+function maximize() {
+  window.electronAPI.maximize();
+}
+
+</script>
+
+</body>
+</html>

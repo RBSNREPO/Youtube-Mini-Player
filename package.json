@@ -1,0 +1,33 @@
+{
+  "name": "youtube-mini-app",
+  "version": "1.0.0",
+  "description": "A lightweight YouTube desktop app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@cliqz/adblocker-electron": "^1.0.0",
+    "cross-fetch": "^4.0.0"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.youtube.mini",
+    "productName": "YouTube Mini",
+    "win": {
+      "icon": "youtube.ico"
+    }
+  },
+  "allowScripts": {
+    "electron@37.10.3": true,
+    "electron-winstaller@5.4.0": true
+  }
+}
